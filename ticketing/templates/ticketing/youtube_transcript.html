@@ -1,0 +1,47 @@
+{% extends "ticketing/base_page.html" %}
+
+{% block title %}
+    YouTube Transcript
+{% endblock %}
+
+{% block toolbar_title %}
+    YouTube Transcript
+{% endblock %}
+
+{% block main_content %}
+    <div class="row">
+        <div class="col-md-8 offset-md-2 py-3">
+            <h4>Get a transcript from a YouTube link</h4>
+            <form method="post" class="mb-3">
+                {% csrf_token %}
+                <div class="form-group">
+                    {{ form.youtube_url.label_tag }}
+                    {{ form.youtube_url }}
+                    {% if form.youtube_url.errors %}
+                        <div class="text-danger">
+                            {{ form.youtube_url.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Fetch transcript
+                </button>
+            </form>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if transcript_text %}
+                <div class="card">
+                    <div class="card-header">Transcript</div>
+                    <div class="card-body">
+                        <pre style="white-space: pre-wrap;">{{ transcript_text }}</pre>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

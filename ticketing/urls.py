@@ -12,4 +12,6 @@ urlpatterns = [
     path('showtime/details/<int:showtime_id>/', views.showtime_details, name='showtime_details'),
     path('ticket/list/', views.ticket_list, name='ticket_list'),
     path('ticket/details/<int:ticket_id>/', views.ticket_details, name='ticket_details'),
+    path('youtube/transcript/', views.youtube_transcript, name='youtube_transcript'),
+    path('youtube/transcript/api/', views.youtube_transcript_api, name='youtube_transcript_api'),
 ]

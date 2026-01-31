@@ -34,3 +34,15 @@ class ShowTimeSearchForm(forms.Form):
             return 20000, None
         else:
             return None, None
+
+
+class YouTubeTranscriptForm(forms.Form):
+    youtube_url = forms.URLField(
+        label='YouTube Link',
+        widget=forms.URLInput(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'https://www.youtube.com/watch?v=VIDEO_ID',
+            }
+        ),
+    )
